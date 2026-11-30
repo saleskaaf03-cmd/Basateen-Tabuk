@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مقترح حملة مشاهير الطبخ وصناع المحتوى | KAAF Group × بساتين تبوك</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Cairo & IBM Plex Sans Arabic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome 6 Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        kaaf: {
+                            blue: '#0A4C86',
+                            blueLight: '#1C75C8',
+                            blueDeep: '#05233E',
+                            green: '#00875A',
+                            greenLight: '#00B377',
+                            greenDeep: '#023824',
+                            gold: '#D4AF37',
+                            goldLight: '#F5DE88',
+                            purple: '#7C3AED',
+                            purpleLight: '#A78BFA',
+                            rose: '#E11D48',
+                            roseLight: '#FB7185',
+                            cyan: '#06B6D4',
+                            cyanLight: '#67E8F9',
+                            amber: '#F59E0B',
+                            dark: '#030812',
+                            darkSlate: '#081220',
+                            cardBg: '#0B1A2E',
+                            border: '#1B314B'
+                        }
+                    },
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        ibm: ['IBM Plex Sans Arabic', 'sans-serif']
+                    },
+                    boxShadow: {
+                        'glow-blue': '0 0 40px -10px rgba(10, 76, 134, 0.7)',
+                        'glow-green': '0 0 40px -10px rgba(0, 135, 90, 0.7)',
+                        'glow-purple': '0 0 40px -10px rgba(124, 58, 237, 0.7)',
+                        'glow-gold': '0 0 40px -10px rgba(212, 175, 55, 0.6)',
+                        'web-card': '0 20px 40px -15px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.08)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Cairo', 'IBM Plex Sans Arabic', sans-serif;
+            background-color: #030812;
+            color: #E2E8F0;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #030812; }
+        ::-webkit-scrollbar-thumb { background: #1B314B; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #00B377; }
+
+        #interactive-bg-canvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.85;
+        }
+
+        .kaaf-colorful-ribbon {
+            background: linear-gradient(90deg, #0A4C86 0%, #06B6D4 20%, #00875A 40%, #D4AF37 60%, #7C3AED 80%, #E11D48 100%);
+            height: 4px;
+        }
+
+        h1, h2, h3, h4 {
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
+        }
+
+        .web-card-blue {
+            background: linear-gradient(135deg, rgba(10, 30, 56, 0.84) 0%, rgba(5, 16, 32, 0.95) 100%);
+            border: 1px solid rgba(28, 117, 200, 0.35);
+            backdrop-filter: blur(14px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .web-card-blue:hover {
+            border-color: rgba(28, 117, 200, 0.85);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -10px rgba(10, 76, 134, 0.5);
+        }
+
+        .web-card-green {
+            background: linear-gradient(135deg, rgba(8, 38, 28, 0.84) 0%, rgba(4, 20, 15, 0.95) 100%);
+            border: 1px solid rgba(0, 179, 119, 0.35);
+            backdrop-filter: blur(14px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .web-card-green:hover {
+            border-color: rgba(0, 179, 119, 0.85);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -10px rgba(0, 135, 90, 0.5);
+        }
+
+        .web-card-purple {
+            background: linear-gradient(135deg, rgba(30, 18, 54, 0.84) 0%, rgba(14, 8, 28, 0.95) 100%);
+            border: 1px solid rgba(167, 139, 250, 0.35);
+            backdrop-filter: blur(14px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .web-card-purple:hover {
+            border-color: rgba(167, 139, 250, 0.85);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -10px rgba(124, 58, 237, 0.5);
+        }
+
+        .web-card-cyan {
+            background: linear-gradient(135deg, rgba(8, 36, 48, 0.84) 0%, rgba(4, 18, 26, 0.95) 100%);
+            border: 1px solid rgba(6, 182, 212, 0.35);
+            backdrop-filter: blur(14px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .web-card-cyan:hover {
+            border-color: rgba(6, 182, 212, 0.85);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -10px rgba(6, 182, 212, 0.5);
+        }
+
+        .web-card-amber {
+            background: linear-gradient(135deg, rgba(38, 28, 12, 0.84) 0%, rgba(20, 14, 6, 0.95) 100%);
+            border: 1px solid rgba(245, 158, 11, 0.35);
+            backdrop-filter: blur(14px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .web-card-amber:hover {
+            border-color: rgba(245, 158, 11, 0.85);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -10px rgba(245, 158, 11, 0.5);
+        }
+
+        .web-card-rose {
+            background: linear-gradient(135deg, rgba(40, 14, 28, 0.84) 0%, rgba(20, 6, 14, 0.95) 100%);
+            border: 1px solid rgba(251, 113, 133, 0.35);
+            backdrop-filter: blur(14px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .web-card-rose:hover {
+            border-color: rgba(251, 113, 133, 0.85);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -10px rgba(225, 29, 72, 0.5);
+        }
+
+        .web-card-gold {
+            background: linear-gradient(135deg, rgba(35, 26, 8, 0.88) 0%, rgba(16, 12, 4, 0.96) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            backdrop-filter: blur(16px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .web-card-gold:hover {
+            border-color: rgba(212, 175, 55, 0.9);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -10px rgba(212, 175, 55, 0.4);
+        }
+
+        @keyframes float-alive-left {
+            0%, 100% { transform: translateY(0px) rotate(0deg); box-shadow: 0 10px 25px -5px rgba(10, 76, 134, 0.6), 0 0 20px rgba(30, 117, 198, 0.4); }
+            50% { transform: translateY(-9px) rotate(1deg); box-shadow: 0 20px 35px -5px rgba(10, 76, 134, 0.8), 0 0 32px rgba(30, 117, 198, 0.65); }
+        }
+        @keyframes float-alive-right {
+            0%, 100% { transform: translateY(0px) scale(1); box-shadow: 0 10px 25px -5px rgba(37, 211, 102, 0.5), 0 0 20px rgba(37, 211, 102, 0.4); }
+            50% { transform: translateY(-9px) scale(1.04); box-shadow: 0 20px 35px -5px rgba(37, 211, 102, 0.8), 0 0 32px rgba(37, 211, 102, 0.65); }
+        }
+        .animate-floating-kaaf { animation: float-alive-left 4s ease-in-out infinite; }
+        .animate-floating-whatsapp { animation: float-alive-right 4s ease-in-out infinite 0.7s; }
+
+        .nav-link { position: relative; transition: color 0.2s; }
+        .nav-link::after {
+            content: ''; position: absolute; bottom: -6px; right: 0;
+            width: 0; height: 2px; background: #00B377; transition: width 0.3s ease;
+        }
+        .nav-link:hover::after { width: 100%; }
+    </style>
+</head>
+<body class="antialiased selection:bg-kaaf-green selection:text-white">
+
+    <!-- INTERACTIVE CANVAS -->
+    <canvas id="interactive-bg-canvas"></canvas>
+
+    <!-- Top Accent Ribbon -->
+    <div class="kaaf-colorful-ribbon fixed top-0 left-0 right-0 z-50"></div>
+
+    <!-- TOP NAVIGATION BAR -->
+    <header id="top-nav" class="sticky top-1 z-50 bg-kaaf-dark/85 backdrop-blur-xl border-b border-kaaf-border/70 px-4 lg:px-10 py-3.5 transition-all">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <a href="#slide-1" class="flex items-center gap-3.5 group">
+                <div class="w-11 h-11 rounded-2xl overflow-hidden border border-kaaf-greenLight/50 p-0.5 bg-black shrink-0 shadow-glow-green transition-transform group-hover:scale-105">
+                    <img src="https://i.ibb.co/qKTyhpv/Whats-App-Image-2026-08-26-at-11-29-58.jpg" alt="KAAF Group Logo" class="w-full h-full object-cover rounded-xl">
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-base font-black text-white tracking-wide font-ibm">KAAF <span class="text-kaaf-greenLight">GROUP</span></span>
+                        <span class="px-2 py-0.5 rounded-full bg-kaaf-green/30 text-kaaf-greenLight text-[10px] font-extrabold border border-kaaf-green/50">حملة مشاهير الطبخ</span>
+                    </div>
+                    <p class="text-[11px] text-gray-400 font-medium">Food Marketing • Culinary Creators • Brand Experience</p>
+                </div>
+            </a>
+
+            <nav class="hidden xl:flex items-center gap-3.5 text-xs font-bold text-gray-300">
+                <a href="#slide-2" class="nav-link hover:text-white">لماذا الآن؟</a>
+                <a href="#slide-3" class="nav-link hover:text-white">الفكرة الاستراتيجية</a>
+                <a href="#slide-4" class="nav-link hover:text-white">رحلة المحتوى</a>
+                <a href="#slide-6" class="nav-link hover:text-white">قائمة المشاهير</a>
+                <a href="#slide-7" class="nav-link hover:text-white">التصور الإبداعي</a>
+                <a href="#slide-9" class="nav-link hover:text-white">آلية التنفيذ</a>
+                <a href="#slide-11" class="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-kaaf-green to-kaaf-greenLight text-white font-black hover:brightness-110 shadow-sm transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-coins text-xs"></i>
+                    <span>الاستثمار المالي (9,000 ريال)</span>
+                </a>
+            </nav>
+
+            <div class="flex items-center gap-3">
+                <div class="hidden sm:flex flex-col text-left font-ibm border-l border-kaaf-border/80 pl-3">
+                    <span class="text-[10px] text-kaaf-gold font-bold uppercase">PREPARED EXCLUSIVELY FOR</span>
+                    <span class="text-xs font-black text-white">بساتين تبوك | Basateen Tabuk</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- FLOATING KAAF LOGO BUTTON (BOTTOM LEFT) -->
+    <aside id="floating-kaaf-btn" class="fixed bottom-6 left-6 z-50">
+        <a href="https://kaafmarketing.sa/" target="_blank" rel="noopener" title="KAAF Group | الموقع الرسمي" class="block w-14 h-14 rounded-full overflow-hidden border-2 border-kaaf-greenLight/90 p-0.5 bg-black/90 animate-floating-kaaf transition-transform hover:scale-115 active:scale-95 group backdrop-blur-md">
+            <img src="https://i.ibb.co/qKTyhpv/Whats-App-Image-2026-08-26-at-11-29-58.jpg" alt="KAAF Group Logo" class="w-full h-full object-cover rounded-full">
+        </a>
+    </aside>
+
+    <!-- FLOATING WHATSAPP BUTTON (BOTTOM RIGHT) -->
+    <aside id="floating-wa-btn" class="fixed bottom-6 right-6 z-50">
+        <a href="https://wa.me/966579534107?text=السلام%20عليكم،%20نود%20مناقشة%20واعتماد%20مقترح%20حملة%20مشاهير%20الطبخ%20لصالح%20بساتين%20تبوك" target="_blank" rel="noopener" title="تواصل مباشر عبر واتساب (+966 57 953 4107)" class="w-14 h-14 rounded-full bg-[#25D366] text-white flex items-center justify-center border-2 border-emerald-200/80 animate-floating-whatsapp transition-transform hover:scale-115 active:scale-95 group shadow-lg">
+            <i class="fa-brands fa-whatsapp text-3xl"></i>
+        </a>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-20">
+
+        <!-- ========================================================================= -->
+        <!-- SLIDE 01 — COVER                                                          -->
+        <!-- ========================================================================= -->
+        <section id="slide-1" class="relative rounded-[32px] overflow-hidden p-8 sm:p-14 lg:p-16 web-card-green text-white backdrop-blur-lg">
+            <div class="kaaf-colorful-ribbon absolute top-0 left-0 right-0"></div>
+
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-kaaf-green/30 border border-kaaf-greenLight/40 text-kaaf-greenLight text-xs font-bold font-ibm tracking-wide">
+                        <i class="fa-solid fa-utensils text-kaaf-greenLight"></i>
+                        <span>KAAF Group × بساتين تبوك | Executive Marketing Proposal</span>
+                    </div>
+
+                    <div class="space-y-3">
+                        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black text-white leading-tight tracking-tight">
+                            من المنتج إلى التجربة..
+                            <span class="block text-2xl sm:text-4xl text-transparent bg-clip-text bg-gradient-to-l from-kaaf-greenLight via-emerald-200 to-kaaf-gold font-cairo mt-2">
+                                ومن التجربة إلى قرار الشراء
+                            </span>
+                        </h1>
+                        <p class="text-lg sm:text-2xl font-bold text-emerald-100/90 font-cairo">
+                            مقترح حملة مشاهير الطبخ وصناع المحتوى — KAAF Group × بساتين تبوك
+                        </p>
+                    </div>
+
+                    <p class="text-sm sm:text-base text-gray-300 leading-relaxed max-w-2xl">
+                        منظومة تسويقية متكاملة تديرها وكالة متخصصة لنقل منتجات <strong class="text-white">بساتين تبوك</strong> الجديدة من الرف إلى مطبخ المستهلك السعودي عبر تجربة طهي حقيقية يقودها <strong class="text-kaaf-greenLight">20 من مشاهير وصناع محتوى الطبخ</strong>.
+                    </p>
+
+                    <div class="pt-2 grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        <div class="p-3.5 rounded-2xl bg-black/50 border border-white/10 text-center">
+                            <i class="fa-solid fa-fire-burner text-kaaf-gold mb-1 block text-lg"></i>
+                            <span class="text-xs text-gray-300 font-bold block">20 صانع محتوى طبخ</span>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-black/50 border border-white/10 text-center">
+                            <i class="fa-solid fa-clapperboard text-kaaf-greenLight mb-1 block text-lg"></i>
+                            <span class="text-xs text-gray-300 font-bold block">سكريبتات ووصفات مخصصة</span>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-black/50 border border-white/10 text-center">
+                            <i class="fa-solid fa-bullseye text-kaaf-cyanLight mb-1 block text-lg"></i>
+                            <span class="text-xs text-gray-300 font-bold block">توظيف إعلاني بعد النشر</span>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-black/50 border border-white/10 text-center">
+                            <i class="fa-solid fa-list-check text-kaaf-purpleLight mb-1 block text-lg"></i>
+                            <span class="text-xs text-gray-300 font-bold block">إدارة وتنسيق متكامل</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Hero Visual Frame -->
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-3xl overflow-hidden border-2 border-kaaf-greenLight/40 shadow-2xl bg-kaaf-cardBg">
+                        <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=1000&q=80" onerror="this.src='https://placehold.co/800x600/081220/00B377?text=Basateen+Tabuk+Culinary+Experience'" alt="أجواء الطبخ الاحترافية والمنتجات الغذائية" class="w-full h-72 sm:h-80 object-cover">
+                        <div class="p-5 bg-gradient-to-t from-black via-kaaf-darkSlate/95 to-transparent">
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="text-kaaf-greenLight font-black">KAAF Group × بساتين تبوك</span>
+                                <span class="text-gray-400 font-mono">CULINARY CAMPAIGN</span>
+                            </div>
+                            <p class="text-xs text-gray-300 mt-1">
+                                تحويل المنتج الغذائي إلى وصفة ملهمة وتجربة استخدام يثق بها المستهلك.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SLIDE 02 — WHY THIS CAMPAIGN NOW?                                         -->
+        <!-- ========================================================================= -->
+        <section id="slide-2" class="space-y-6">
+            <div class="flex items-center justify-between border-b border-kaaf-border/60 pb-3">
+                <div class="flex items-center gap-3">
+                    <span class="px-3 py-1 rounded-full bg-kaaf-blue/30 text-kaaf-cyanLight font-black text-xs border border-kaaf-blue/50">02</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white tracking-wide">لماذا هذه الحملة الآن؟</h2>
+                </div>
+                <span class="text-xs text-kaaf-cyanLight font-bold hidden sm:inline">Opportunity &amp; Market Timing</span>
+            </div>
+
+            <div class="web-card-blue p-8 sm:p-10 rounded-3xl space-y-6">
+                <p class="text-base sm:text-lg text-gray-200 leading-relaxed">
+                    يمثل إضافة منتجات جديدة إلى تشكيلة <strong class="text-white">بساتين تبوك</strong> نقطة انطلاق استراتيجية للتوسع في الوصول إلى المستهلكين وتعريفهم بالتشكيلة الحديثة. في قطاع المنتجات الغذائية، لا يكفي توفر المنتج على الرف؛ بل يحتاج المستهلك إلى رؤيته قيد الاستخدام الفعلي ليشعر بالثقة ويُقدم على التجربة الأولى.
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 text-xs">
+                    <div class="p-4 rounded-2xl bg-black/55 border border-kaaf-cyan/35 space-y-2">
+                        <i class="fa-solid fa-bullhorn text-kaaf-cyanLight text-xl"></i>
+                        <h3 class="font-black text-white text-sm">1. تعريف المستهلك</h3>
+                        <p class="text-gray-300 leading-relaxed">إبراز المنتجات الجديدة لبساتين تبوك أمام شرائح واسعة مهتمة بالطبخ والغذاء.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-black/55 border border-kaaf-green/35 space-y-2">
+                        <i class="fa-solid fa-kitchen-set text-kaaf-greenLight text-xl"></i>
+                        <h3 class="font-black text-white text-sm">2. طرق الاستخدام</h3>
+                        <p class="text-gray-300 leading-relaxed">توضيح طرق التحضير والاستخدام العملي للمنتج داخل وصفات متنوعة.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-black/55 border border-kaaf-gold/35 space-y-2">
+                        <i class="fa-solid fa-heart text-kaaf-gold text-xl"></i>
+                        <h3 class="font-black text-white text-sm">3. تجربة ممتعة</h3>
+                        <p class="text-gray-300 leading-relaxed">خلق ارتباط عاطفي وبصري بين المنتج وتجربة طهي شهية وممتعة.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-black/55 border border-kaaf-purple/35 space-y-2">
+                        <i class="fa-solid fa-shield-check text-kaaf-purpleLight text-xl"></i>
+                        <h3 class="font-black text-white text-sm">4. تعزيز الثقة</h3>
+                        <p class="text-gray-300 leading-relaxed">توصية صناع محتوى الطبخ الموثوقين تشجع المستهلك على التجربة الأولى.</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-black/55 border border-kaaf-rose/35 space-y-2">
+                        <i class="fa-solid fa-bag-shopping text-kaaf-roseLight text-xl"></i>
+                        <h3 class="font-black text-white text-sm">5. فرص شراء فعلية</h3>
+                        <p class="text-gray-300 leading-relaxed">تحويل الاهتمام والمشاهدات إلى طلب فعلي على المنتجات في نقاط البيع.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SLIDE 03 — STRATEGIC IDEA                                                 -->
+        <!-- ========================================================================= -->
+        <section id="slide-3" class="space-y-6">
+            <div class="flex items-center justify-between border-b border-kaaf-border/60 pb-3">
+                <div class="flex items-center gap-3">
+                    <span class="px-3 py-1 rounded-full bg-kaaf-green/30 text-kaaf-greenLight font-black text-xs border border-kaaf-green/50">03</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white tracking-wide">الفكرة الاستراتيجية للحملة</h2>
+                </div>
+                <span class="text-xs text-kaaf-greenLight font-bold hidden sm:inline">Core Creative Strategy</span>
+            </div>
+
+            <div class="web-card-green p-8 sm:p-12 rounded-3xl space-y-8 border-r-4 border-kaaf-greenLight">
+                <div class="space-y-3">
+                    <span class="text-xs font-bold text-kaaf-gold uppercase tracking-wider">الجوهر الاستراتيجي</span>
+                    <h3 class="text-2xl sm:text-4xl font-black text-white leading-snug">
+                        «خلّ الجمهور يشوف المنتج في مطبخه قبل ما يشتريه.»
+                    </h3>
+                    <p class="text-sm sm:text-base text-gray-300 max-w-3xl leading-relaxed">
+                        تعتمد الحملة على التعاون مع <strong class="text-white">20 من مشاهير وصناع محتوى الطبخ</strong>، بحيث يقوم كل مشهور بإعداد وصفة أو طبخة باستخدام أحد منتجات <strong class="text-kaaf-greenLight">بساتين تبوك</strong>، ويشارك التجربة مع جمهوره بأسلوبه الخاص، لننتقل من الإعلان التقليدي المباشر إلى تجربة استخدام حقيقية.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-5 gap-3 text-xs">
+                    <div class="p-4 rounded-2xl bg-black/60 border border-white/10 text-center">
+                        <span class="text-kaaf-greenLight font-black text-lg block mb-1">01</span>
+                        <strong class="text-white">يكتشف المنتج</strong>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-black/60 border border-white/10 text-center">
+                        <span class="text-kaaf-cyanLight font-black text-lg block mb-1">02</span>
+                        <strong class="text-white">يتعرف على استخداماته</strong>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-black/60 border border-white/10 text-center">
+                        <span class="text-kaaf-gold font-black text-lg block mb-1">03</span>
+                        <strong class="text-white">يشاهد طريقة تحضيره</strong>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-black/60 border border-white/10 text-center">
+                        <span class="text-kaaf-purpleLight font-black text-lg block mb-1">04</span>
+                        <strong class="text-white">يستلهم وصفات جديدة</strong>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-black/60 border border-white/10 text-center">
+                        <span class="text-kaaf-roseLight font-black text-lg block mb-1">05</span>
+                        <strong class="text-white">يتحمس لتجربته وشرائه</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SLIDE 04 — CONSUMER CONTENT JOURNEY (6 STEPS)                             -->
+        <!-- ========================================================================= -->
+        <section id="slide-4" class="space-y-6">
+            <div class="flex items-center justify-between border-b border-kaaf-border/60 pb-3">
+                <div class="flex items-center gap-3">
+                    <span class="px-3 py-1 rounded-full bg-kaaf-purple/30 text-kaaf-purpleLight font-black text-xs border border-kaaf-purple/50">04</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white tracking-wide">كيف ستبدو الحملة أمام المستهلك؟ (رحلة المحتوى)</h2>
+                </div>
+                <span class="text-xs text-kaaf-purpleLight font-bold hidden sm:inline">6-Step Storytelling Arc</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
+                <div class="web-card-rose p-5 rounded-3xl space-y-2 text-center">
+                    <div class="w-11 h-11 mx-auto rounded-2xl bg-kaaf-rose/30 text-kaaf-roseLight flex items-center justify-center text-lg font-black">1</div>
+                    <h3 class="text-sm font-black text-white">جذب الانتباه بوصفة شهية</h3>
+                    <p class="text-[11px] text-gray-300">لقطة افتتاحية جذابة للطبق النهائي تثير الفضول خلال أول ثانيتين.</p>
+                </div>
+                <div class="web-card-blue p-5 rounded-3xl space-y-2 text-center">
+                    <div class="w-11 h-11 mx-auto rounded-2xl bg-kaaf-blue/30 text-kaaf-cyanLight flex items-center justify-center text-lg font-black">2</div>
+                    <h3 class="text-sm font-black text-white">تقديم المكونات</h3>
+                    <p class="text-[11px] text-gray-300">استعراض مكونات الوصفة بوضوح وسلاسة ضمن سياق الطبخ الطبيعي.</p>
+                </div>
+                <div class="web-card-green p-5 rounded-3xl space-y-2 text-center">
+                    <div class="w-11 h-11 mx-auto rounded-2xl bg-kaaf-green/30 text-kaaf-greenLight flex items-center justify-center text-lg font-black">3</div>
+                    <h3 class="text-sm font-black text-white">ظهور منتج بساتين تبوك</h3>
+                    <p class="text-[11px] text-gray-300">إبراز عبوة منتج بساتين تبوك بوضوح أثناء التحضير كعنصر أساسي.</p>
+                </div>
+                <div class="web-card-cyan p-5 rounded-3xl space-y-2 text-center">
+                    <div class="w-11 h-11 mx-auto rounded-2xl bg-kaaf-cyan/30 text-kaaf-cyanLight flex items-center justify-center text-lg font-black">4</div>
+                    <h3 class="text-sm font-black text-white">توضيح طريقة الاستخدام</h3>
+                    <p class="text-[11px] text-gray-300">شرح عملي لقوام المنتج وجودته وسهولة دمجه في الوصفة.</p>
+                </div>
+                <div class="web-card-gold p-5 rounded-3xl space-y-2 text-center">
+                    <div class="w-11 h-11 mx-auto rounded-2xl bg-kaaf-gold/30 text-kaaf-gold flex items-center justify-center text-lg font-black">5</div>
+                    <h3 class="text-sm font-black text-white">عرض النتيجة النهائية</h3>
+                    <p class="text-[11px] text-gray-300">تقديم الطبق النهائي وتجربة التذوق لإثبات نجاح الوصفة.</p>
+                </div>
+                <div class="web-card-purple p-5 rounded-3xl space-y-2 text-center">
+                    <div class="w-11 h-11 mx-auto rounded-2xl bg-kaaf-purple/30 text-kaaf-purpleLight flex items-center justify-center text-lg font-black">6</div>
+                    <h3 class="text-sm font-black text-white">دعوة الجمهور للتجربة</h3>
+                    <p class="text-[11px] text-gray-300">توجيه واضح للتعرف على منتجات بساتين تبوك وتجربتها.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SLIDE 05 — CREATOR SELECTION STRATEGY                                     -->
+        <!-- ========================================================================= -->
+        <section id="slide-5" class="space-y-6">
+            <div class="flex items-center justify-between border-b border-kaaf-border/60 pb-3">
+                <div class="flex items-center gap-3">
+                    <span class="px-3 py-1 rounded-full bg-kaaf-amber/30 text-kaaf-gold font-black text-xs border border-kaaf-amber/50">05</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white tracking-wide">استراتيجية ومعايير اختيار المشاهير</h2>
+                </div>
+                <span class="text-xs text-kaaf-gold font-bold hidden sm:inline">Selection Criteria</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 text-xs">
+                <div class="web-card-gold p-6 rounded-3xl space-y-2">
+                    <h3 class="text-base font-black text-white flex items-center gap-2"><i class="fa-solid fa-hat-chef text-kaaf-gold"></i> 1. التخصص في الطبخ والمحتوى الغذائي</h3>
+                    <p class="text-gray-300 leading-relaxed">الاعتماد على صناع محتوى يرتبط حسابهم بالوصفات والمطبخ، مما يمنح توصيتهم مصداقية عالية.</p>
+                </div>
+                <div class="web-card-blue p-6 rounded-3xl space-y-2">
+                    <h3 class="text-base font-black text-white flex items-center gap-2"><i class="fa-solid fa-users text-kaaf-cyanLight"></i> 2. طبيعة الجمهور وملاءمته للمنتجات</h3>
+                    <p class="text-gray-300 leading-relaxed">تطابق شريحة متابعي المشهور مع الأسر والمستهلكين المهتمين بالمنتجات الغذائية في السوق السعودي.</p>
+                </div>
+                <div class="web-card-green p-6 rounded-3xl space-y-2">
+                    <h3 class="text-base font-black text-white flex items-center gap-2"><i class="fa-solid fa-wand-magic-sparkles text-kaaf-greenLight"></i> 3. أسلوب تقديم المحتوى</h3>
+                    <p class="text-gray-300 leading-relaxed">التنوع بين أساليب التقديم العائلية، السريعة، والاحترافية لمخاطبة مختلف أذواق الجمهور.</p>
+                </div>
+                <div class="web-card-purple p-6 rounded-3xl space-y-2">
+                    <h3 class="text-base font-black text-white flex items-center gap-2"><i class="fa-solid fa-video text-kaaf-purpleLight"></i> 4. جودة التصوير والإنتاج</h3>
+                    <p class="text-gray-300 leading-relaxed">وضوح الإضاءة وتصوير خطوات التحضير والمنتج بصورة تليق بهوية بساتين تبوك.</p>
+                </div>
+                <div class="web-card-rose p-6 rounded-3xl space-y-2">
+                    <h3 class="text-base font-black text-white flex items-center gap-2"><i class="fa-solid fa-comments text-kaaf-roseLight"></i> 5. التفاعل مع الجمهور</h3>
+                    <p class="text-gray-300 leading-relaxed">حفظ المتابعين للوصفات وتفاعلهم مع الأسئلة حول المكونات وأماكن توفر المنتجات.</p>
+                </div>
+                <div class="web-card-cyan p-6 rounded-3xl space-y-2">
+                    <h3 class="text-base font-black text-white flex items-center gap-2"><i class="fa-solid fa-scale-balanced text-kaaf-cyanLight"></i> 6. ملاءمة التكلفة للهدف التسويقي</h3>
+                    <p class="text-gray-300 leading-relaxed">توزيع متوازن بين حسابات كبرى، متوسطة، وصناع محتوى بنظام الإهداء لتعظيم العائد.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SLIDE 06 — ATTACHED CULINARY CREATORS LIST (EXACT DATA FROM PDF)          -->
+        <!-- ========================================================================= -->
+        <section id="slide-6" class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-kaaf-border/60 pb-3">
+                <div class="flex items-center gap-3">
+                    <span class="px-3 py-1 rounded-full bg-kaaf-gold/30 text-kaaf-gold font-black text-xs border border-kaaf-gold/50">06</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white tracking-wide">قائمة مشاهير وصناع محتوى الطبخ (المرفقة في الملف)</h2>
+                </div>
+                <span class="text-xs text-kaaf-gold font-bold">البيانات والأسعار كما وردت في الملف المرفق</span>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-black/60 border border-kaaf-cyan/40 text-xs text-gray-300 flex items-start gap-3">
+                <i class="fa-solid fa-circle-info text-kaaf-cyanLight text-base mt-0.5"></i>
+                <p>
+                    <strong class="text-white">ملاحظة تنظيمية:</strong> تم إدراج جميع الأسماء الـ 11 الواردة في ملف <code>قائمة مشاهير .pdf</code> المرفق بأسمائهم وروابط حساباتهم وإجمالي المتابعين وأسعار التعاون دون أي تغيير أو تخمين، وتعمل <strong>KAAF Group</strong> على استكمال ترشيح بقية القائمة وصولاً إلى <strong class="text-kaaf-greenLight">20 صانع محتوى</strong> وفق اعتماد إدارة بساتين تبوك.
+                </p>
+            </div>
+
+            <!-- 11 Exact Creator Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+
+                <!-- 1. Ahmed Aziz -->
+                <div class="web-card-gold p-6 rounded-3xl space-y-4 flex flex-col justify-between">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div class="w-12 h-12 rounded-2xl bg-kaaf-gold/25 border border-kaaf-gold/50 flex items-center justify-center text-kaaf-gold font-black text-lg">
+                                <i class="fa-solid fa-utensils"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-black/70 border border-kaaf-gold/40 text-kaaf-gold font-mono font-bold text-xs">
+                                إجمالي المتابعين: 5.3M
+                            </span>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-black text-white">Ahmed Aziz</h3>
+                            <p class="text-xs text-gray-400">صانع محتوى طبخ ووصفات (Instagram • TikTok • Snapchat)</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 text-[11px]">
+                            <a href="https://www.instagram.com/aziztime" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-kaaf-roseLight border border-white/10"><i class="fa-brands fa-instagram"></i> @aziztime</a>
+                            <a href="https://www.tiktok.com/@aziztime" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-kaaf-cyanLight border border-white/10"><i class="fa-brands fa-tiktok"></i> @aziztime</a>
+                            <a href="https://www.snapchat.com/@aziztime1" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-kaaf-gold border border-white/10"><i class="fa-brands fa-snapchat"></i> @aziztime1</a>
+                        </div>
+                    </div>
+                    <div class="pt-3 border-t border-white/10 flex items-center justify-between">
+                        <span class="text-xs text-gray-400">سعر التعاون المسجل:</span>
+                        <span class="text-base font-black text-kaaf-greenLight font-ibm">7800 SAR</span>
+                    </div>
+                </div>
+
+                <!-- 2. ضحى العطيشان -->
+                <div class="web-card-blue p-6 rounded-3xl space-y-4 flex flex-col justify-between">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div class="w-12 h-12 rounded-2xl bg-kaaf-blue/30 border border-kaaf-cyan/50 flex items-center justify-center text-kaaf-cyanLight font-black text-lg">
+                                <i class="fa-solid fa-utensils"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-black/70 border border-kaaf-cyan/40 text-kaaf-cyanLight font-mono font-bold text-xs">
+                                إجمالي المتابعين: 1.6M
+                            </span>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-black text-white">ضحى العطيشان</h3>
+                            <p class="text-xs text-gray-400">صانعة محتوى طبخ ووصفات (Instagram • TikTok • Snapchat)</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 text-[11px]">
+                            <a href="https://www.instagram.com/dodiotaa" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-kaaf-roseLight border border-white/10"><i class="fa-brands fa-instagram"></i> @dodiotaa</a>
+                            <a href="https://www.tiktok.com/@dodiota" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-kaaf-cyanLight border border-white/10"><i class="fa-brands fa-tiktok"></i> @dodiota</a>
+                            <a href="https://www.snapchat.com/@dodiota" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-kaaf-gold border border-white/10"><i class="fa-brands fa-snapchat"></i> @dodiota</a>
+                        </div>
+                    </div>
+                    <div class="pt-3 border-t border-white/10 flex items-center justify-between">
+                        <span class="text-xs text-gray-400">سعر التعاون المسجل:</span>
+                        <span class="text-base font-black text-kaaf-greenLight font-ibm">1950 SAR</span>
+                    </div>
+                </div>
+
+                <!-- 3. عماد -->
+                <div class="web-card-green p-6 rounded-3xl space-y-4 flex flex-col justify-between">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div class="w-12 h-12 rounded-2xl bg-kaaf-green/30 border border-kaaf-greenLight/50 flex items-center justify-center text-kaaf-greenLight font-black text-lg">
+                                <i class="fa-solid fa-utensils"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-black/70 border border-kaaf-green/40 text-kaaf-greenLight font-mono font-bold text-xs">
+                                إجمالي المتابعين: 2.8M
+                            </span>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-black text-white">عماد</h3>
+                            <p class="text-xs text-gray-400">صانع محتوى طبخ ووصفات (Instagram • TikTok • Snapchat)</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 text-[11px]">
+                            <a href="https://www.instagram.com/emadcooking" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-kaaf-roseLight border border-white/10"><i class="fa-brands fa-instagram"></i> @emadcooking</a>
+                            <a href="https://www.tiktok.com/@emadcooking" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-kaaf-cyanLight border border-white/10"><i class="fa-brands fa-tiktok"></i> @emadcooking</a>
+                            <a href="https://www.snapchat.com/@emadcooking" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-kaaf-gold border border-white/10"><i class="fa-brands fa-snapchat"></i> @emadcooking</a>
+                        </div>
+                    </div>
+                    <div class="pt-3 border-t border-white/10 flex items-center justify-between">
+                        <span class="text-xs text-gray-400">سعر التعاون المسجل:</span>
+                        <span class="text-base font-black text-kaaf-greenLight font-ibm">3900 SAR</span>
+                    </div>
+                </div>
+
+                <!-- 4. ابراهيم هاشمية -->
+                <div class="web-card-purple p-6 rounded-3xl space-y-4 flex flex-col justify-between">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div class="w-12 h-12 rounded-2xl bg-kaaf-purple/30 border border-kaaf-purpleLight/50 flex items-center justify-center text-kaaf-purpleLight font-black text-lg">
+                                <i class="fa-solid fa-utensils"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-black/70 border border-kaaf-purple/40 text-kaaf-purpleLight font-mono font-bold text-xs">
+                                إجمالي المتابعين: 906.7K
+                            </span>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-black text-white">ابراهيم هاشمية</h3>
+                            <p class="text-xs text-gray-400">صانع محتوى طبخ ووصفات (Instagram • TikTok • Snapchat)</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 text-[11px]">
+                            <a href="https://www.instagram.com/hashmeyavoice" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-kaaf-roseLight border border-white/10"><i class="fa-brands fa-instagram"></i> @hashmeyavoice</a>
+                            <span class="px-2.5 py-1 rounded-lg bg-white/5 text-kaaf-cyanLight border border-white/10"><i class="fa-brands fa-tiktok"></i> @saidah 88</span>
+                            <a href="https://www.snapchat.com/@hashmaiah1988" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-kaaf-gold border border-white/10"><i class="fa-brands fa-snapchat"></i> @hashmaiah1988</a>
+                        </div>
+                    </div>
+                    <div class="pt-3 border-t border-white/10 flex items-center justify-between">
+                        <span class="text-xs text-gray-400">سعر التعاون المسجل:</span>
+                        <span class="text-base font-black text-kaaf-greenLight font-ibm">1950 SAR</span>
+                    </div>
+                </div>
+
+                <!-- 5. عبد الله الفياض -->
+                <div class="web-card-cyan p-6 rounded-3xl space-y-4 flex flex-col justify-between">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div class="w-12 h-12 rounded-2xl bg-kaaf-cyan/30 border border-kaaf-cyanLight/50 flex items-center justify-center text-kaaf-cyanLight font-black text-lg">
+                                <i class="fa-solid fa-utensils"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-black/70 border border-kaaf-cyan/40 text-kaaf-cyanLight font-mono font-bold text-xs">
+                                إجمالي المتابعين: 384.2K
+                            </span>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-black text-white">عبد الله الفياض</h3>
+                            <p class="text-xs text-gray-400">صانع محتوى طبخ ووصفات (Instagram • TikTok • Snapchat)</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 text-[11px]">
+                            <span class="px-2.5 py-1 rounded-lg bg-white/5 text-kaaf-roseLight border border-white/10"><i class="fa-brands fa-instagram"></i> @abdullah alfayadh1</span>
+                            <a href="https://www.tiktok.com/@abdullah.m600" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-kaaf-cyanLight border border-white/10"><i class="fa-brands fa-tiktok"></i> @abdullah.m600</a>
+                            <a href="https://www.snapchat.com/@abdullah.m600" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-kaaf-gold border border-white/10"><i class="fa-brands fa-snapchat"></i> @abdullah.m600</a>
+                        </div>
+                    </div>
+                    <div class="pt-3 border-t border-white/10 flex items-center justify-between">
+                        <span class="text-xs text-gray-400">سعر التعاون المسجل:</span>
+                        <span class="text-sm font-black text-kaaf-gold font-ibm">voucher or gift</span>
+                    </div>
+                </div>
+
+                <!-- 6. ريم عليان -->
+                <div class="web-card-rose p-6 rounded-3xl space-y-4 flex flex-col justify-between">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div class="w-12 h-12 rounded-2xl bg-kaaf-rose/30 border border-kaaf-roseLight/50 flex items-center justify-center text-kaaf-roseLight font-black text-lg">
+                                <i class="fa-solid fa-utensils"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-black/70 border border-kaaf-rose/40 text-kaaf-roseLight font-mono font-bold text-xs">
+                                إجمالي المتابعين: 851.0K
+                            </span>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-black text-white">ريم عليان</h3>
+                            <p class="text-xs text-gray-400">صانعة محتوى طبخ ووصفات (Instagram • TikTok • Snapchat)</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 text-[11px]">
+                            <a href="https://www.instagram.com/reeem.cooks" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-kaaf-roseLight border border-white/10"><i class="fa-brands fa-instagram"></i> @reeem.cooks</a>
+                            <a href="https://www.tiktok.com/@reeem..cooks" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-kaaf-cyanLight border border-white/10"><i class="fa-brands fa-tiktok"></i> @reeem..cooks</a>
+                            <a href="https://www.snapchat.com/@reeem.cooks" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-kaaf-gold border border-white/10"><i class="fa-brands fa-snapchat"></i> @reeem.cooks</a>
+                        </div>
+                    </div>
+                    <div class="pt-3 border-t border-white/10 flex items-center justify-between">
+                        <span class="text-xs text-gray-400">سعر التعاون المسجل:</span>
+                        <span class="text-sm font-black text-kaaf-gold font-ibm">voucher or gift</span>
+                    </div>
+                </div>
+
+                <!-- 7. راندا ابراهيم -->
+                <div class="web-card-blue p-6 rounded-3xl space-y-4 flex flex-col justify-between">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div class="w-12 h-12 rounded-2xl bg-kaaf-blue/30 border border-kaaf-cyan/50 flex items-center justify-center text-kaaf-cyanLight font-black text-lg">
+                                <i class="fa-solid fa-utensils"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-black/70 border border-kaaf-cyan/40 text-kaaf-cyanLight font-mono font-bold text-xs">
+                                إجمالي المتابعين: 300.4K
+                            </span>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-black text-white">راندا ابراهیم</h3>
+                            <p class="text-xs text-gray-400">صانعة محتوى طبخ ووصفات (Instagram • TikTok)</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 text-[11px]">
+                            <a href="https://www.instagram.com/rr1n_cook" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-kaaf-roseLight border border-white/10"><i class="fa-brands fa-instagram"></i> @rr1n_cook</a>
+                            <a href="https://www.tiktok.com/@nnn1rr" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-kaaf-cyanLight border border-white/10"><i class="fa-brands fa-tiktok"></i> @nnn1rr</a>
+                        </div>
+                    </div>
+                    <div class="pt-3 border-t border-white/10 flex items-center justify-between">
+                        <span class="text-xs text-gray-400">سعر التعاون المسجل:</span>
+                        <span class="text-sm font-black text-kaaf-gold font-ibm">voucher or gift</span>
+                    </div>
+                </div>
+
+                <!-- 8. بنت الشمري -->
+                <div class="web-card-amber p-6 rounded-3xl space-y-4 flex flex-col justify-between">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div class="w-12 h-12 rounded-2xl bg-kaaf-amber/30 border border-kaaf-gold/50 flex items-center justify-center text-kaaf-gold font-black text-lg">
+                                <i class="fa-solid fa-utensils"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-black/70 border border-kaaf-gold/40 text-kaaf-gold font-mono font-bold text-xs">
+                                إجمالي المتابعين: 572.2K
+                            </span>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-black text-white">بنت الشمري</h3>
+                            <p class="text-xs text-gray-400">صانعة محتوى طبخ ووصفات (TikTok • Snapchat)</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 text-[11px]">
+                            <span class="px-2.5 py-1 rounded-lg bg-white/5 text-kaaf-cyanLight border border-white/10"><i class="fa-brands fa-tiktok"></i> @lshmry18</span>
+                            <a href="https://www.snapchat.com/@lshmry18i" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-kaaf-gold border border-white/10"><i class="fa-brands fa-snapchat"></i> @lshmry18i</a>
+                        </div>
+                    </div>
+                    <div class="pt-3 border-t border-white/10 flex items-center justify-between">
+                        <span class="text-xs text-gray-400">سعر التعاون المسجل:</span>
+                        <span class="text-sm font-black text-kaaf-gold font-ibm">voucher or gift</span>
+                    </div>
+                </div>
+
+                <!-- 9. نور -->
+                <div class="web-card-green p-6 rounded-3xl space-y-4 flex flex-col justify-between">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div class="w-12 h-12 rounded-2xl bg-kaaf-green/30 border border-kaaf-greenLight/50 flex items-center justify-center text-kaaf-greenLight font-black text-lg">
+                                <i class="fa-solid fa-utensils"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-black/70 border border-kaaf-green/40 text-kaaf-greenLight font-mono font-bold text-xs">
+                                إجمالي المتابعين: 1.3M
+                            </span>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-black text-white">نور</h3>
+                            <p class="text-xs text-gray-400">صانعة محتوى طبخ ووصفات (Instagram • TikTok • Snapchat)</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 text-[11px]">
+                            <span class="px-2.5 py-1 rounded-lg bg-white/5 text-kaaf-roseLight border border-white/10"><i class="fa-brands fa-instagram"></i> @noorj3 33</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white/5 text-kaaf-cyanLight border border-white/10"><i class="fa-brands fa-tiktok"></i> @noor3 33</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white/5 text-kaaf-gold border border-white/10"><i class="fa-brands fa-snapchat"></i> @noor3 33</span>
+                        </div>
+                    </div>
+                    <div class="pt-3 border-t border-white/10 flex items-center justify-between">
+                        <span class="text-xs text-gray-400">سعر التعاون المسجل:</span>
+                        <span class="text-base font-black text-kaaf-greenLight font-ibm">1950 SAR</span>
+                    </div>
+                </div>
+
+                <!-- 10. شيف راوية -->
+                <div class="web-card-purple p-6 rounded-3xl space-y-4 flex flex-col justify-between">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div class="w-12 h-12 rounded-2xl bg-kaaf-purple/30 border border-kaaf-purpleLight/50 flex items-center justify-center text-kaaf-purpleLight font-black text-lg">
+                                <i class="fa-solid fa-utensils"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-black/70 border border-kaaf-purple/40 text-kaaf-purpleLight font-mono font-bold text-xs">
+                                إجمالي المتابعين: 626.4K
+                            </span>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-black text-white">شيف راوية</h3>
+                            <p class="text-xs text-gray-400">شيف وصانعة محتوى طبخ (Instagram • TikTok • Snapchat)</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 text-[11px]">
+                            <a href="https://www.instagram.com/chef.rawia" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-kaaf-roseLight border border-white/10"><i class="fa-brands fa-instagram"></i> @chef.rawia</a>
+                            <a href="https://www.tiktok.com/@chef.rawia" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-kaaf-cyanLight border border-white/10"><i class="fa-brands fa-tiktok"></i> @chef.rawia</a>
+                            <a href="https://www.snapchat.com/@chef.rawia" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-kaaf-gold border border-white/10"><i class="fa-brands fa-snapchat"></i> @chef.rawia</a>
+                        </div>
+                    </div>
+                    <div class="pt-3 border-t border-white/10 flex items-center justify-between">
+                        <span class="text-xs text-gray-400">سعر التعاون المسجل:</span>
+                        <span class="text-base font-black text-kaaf-greenLight font-ibm">1300 SAR</span>
+                    </div>
+                </div>
+
+                <!-- 11. monacooks (حساب بدون حقل اسم صريح في الملف) -->
+                <div class="web-card-cyan p-6 rounded-3xl space-y-4 flex flex-col justify-between">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div class="w-12 h-12 rounded-2xl bg-kaaf-cyan/30 border border-kaaf-cyanLight/50 flex items-center justify-center text-kaaf-cyanLight font-black text-lg">
+                                <i class="fa-solid fa-utensils"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-black/70 border border-kaaf-cyan/40 text-kaaf-cyanLight font-mono font-bold text-xs">
+                                إجمالي المتابعين: 1.0M
+                            </span>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-black text-white">monacooks <span class="text-[11px] font-normal text-gray-400">(الاسم غير مدرج بالملف)</span></h3>
+                            <p class="text-xs text-gray-400">حساب محتوى طبخ ووصفات (Instagram • TikTok • Snapchat)</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 text-[11px]">
+                            <a href="https://www.instagram.com/monacooks" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-kaaf-roseLight border border-white/10"><i class="fa-brands fa-instagram"></i> @monacooks</a>
+                            <a href="https://www.tiktok.com/@monacooks0" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-kaaf-cyanLight border border-white/10"><i class="fa-brands fa-tiktok"></i> @monacooks0</a>
+                            <a href="https://www.snapchat.com/@monacooks" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-kaaf-gold border border-white/10"><i class="fa-brands fa-snapchat"></i> @monacooks</a>
+                        </div>
+                    </div>
+                    <div class="pt-3 border-t border-white/10 flex items-center justify-between">
+                        <span class="text-xs text-gray-400">سعر التعاون المسجل:</span>
+                        <span class="text-sm font-black text-kaaf-gold font-ibm">voucher or gift</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SLIDE 07 & 08 — CREATIVE RECIPE CONCEPTS & KAAF CREATIVE TEAM             -->
+        <!-- ========================================================================= -->
+        <section id="slide-7" class="space-y-6">
+            <div class="flex items-center justify-between border-b border-kaaf-border/60 pb-3">
+                <div class="flex items-center gap-3">
+                    <span class="px-3 py-1 rounded-full bg-kaaf-rose/30 text-kaaf-roseLight font-black text-xs border border-kaaf-rose/50">07 &amp; 08</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white tracking-wide">التصور الإبداعي للوصفات ودور فريق الكرييتف في KAAF</h2>
+                </div>
+                <span class="text-xs text-kaaf-roseLight font-bold hidden sm:inline">Creative &amp; Scripting</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Slide 7: Creative Recipe Concepts -->
+                <div class="lg:col-span-6 web-card-rose p-6 sm:p-8 rounded-3xl space-y-4">
+                    <span class="text-xs font-bold text-kaaf-roseLight uppercase">التصور الإبداعي للوصفات</span>
+                    <h3 class="text-xl sm:text-2xl font-black text-white">«كل منتج له وصفته.. وكل وصفة لها قصتها.»</h3>
+                    <p class="text-xs text-gray-300 leading-relaxed">
+                        تُصمم الأفكار الإبداعية بعد مراجعة قائمة منتجات بساتين تبوك المعتمدة، بحيث تتناسب كل وصفة مع طبيعة المنتج الفعلية:
+                    </p>
+                    <ul class="space-y-2.5 text-xs text-gray-200">
+                        <li class="p-3 rounded-xl bg-black/55 border border-white/10"><strong class="text-kaaf-roseLight">1. وصفات يومية سهلة وسريعة:</strong> حلول عملية للوجبات اليومية تبرز سرعة وسهولة استخدام المنتج.</li>
+                        <li class="p-3 rounded-xl bg-black/55 border border-white/10"><strong class="text-kaaf-gold">2. أطباق عائلية ووصفات تقليدية:</strong> ربط منتجات بساتين تبوك بالمائدة السعودية والضيافة العائلية.</li>
+                        <li class="p-3 rounded-xl bg-black/55 border border-white/10"><strong class="text-kaaf-cyanLight">3. وصفات مبتكرة بالمنتجات الجديدة:</strong> تقديم طرق عصرية تجذب شريحة الشباب ومحبي التجربة.</li>
+                        <li class="p-3 rounded-xl bg-black/55 border border-white/10"><strong class="text-kaaf-greenLight">4. أفكار تقديم واستخدامات متعددة:</strong> إبراز أكثر من طريقة لتوظيف المنتج الواحد في المطبخ.</li>
+                        <li class="p-3 rounded-xl bg-black/55 border border-white/10"><strong class="text-kaaf-purpleLight">5. تجارب تركز على النتيجة النهائية:</strong> لقطات تذوق وقوام تفتح الشهية وتعزز الرغبة في الشراء.</li>
+                    </ul>
+                </div>
+
+                <!-- Slide 8: KAAF Creative Team -->
+                <div class="lg:col-span-6 web-card-purple p-6 sm:p-8 rounded-3xl space-y-4">
+                    <span class="text-xs font-bold text-kaaf-purpleLight uppercase">فريق الكرييتف في KAAF</span>
+                    <h3 class="text-xl sm:text-2xl font-black text-white">«المشهور يقدم التجربة.. وفريقنا يصنع الفكرة التي تستحق المشاهدة.»</h3>
+                    <p class="text-xs text-gray-300 leading-relaxed">
+                        لا تكتفي KAAF بترشيح المشاهير والتواصل معهم، بل تقدم دعماً إبداعياً متكاملاً يضمن مرونة السكريبت وملاءمته لشخصية كل صانع محتوى بعيداً عن النصوص الإعلانية الجامدة:
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                        <div class="p-3.5 rounded-2xl bg-black/55 border border-kaaf-purple/35">
+                            <strong class="text-white block mb-1">• تطوير فكرة إبداعية لكل مشهور</strong>
+                            <span class="text-gray-400">زاوية طرح تناسب أسلوبه وطبيعة متابعيه.</span>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-black/55 border border-kaaf-purple/35">
+                            <strong class="text-white block mb-1">• اقتراح وصفات مناسبة للمنتجات</strong>
+                            <span class="text-gray-400">توزيع المنتجات الـجديدة على الوصفات الأنسب.</span>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-black/55 border border-kaaf-purple/35">
+                            <strong class="text-white block mb-1">• إعداد السيناريو والسكريبت</strong>
+                            <span class="text-gray-400">تسلسل بصري واضح يضمن وصول الفكرة بسرعة.</span>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-black/55 border border-kaaf-purple/35">
+                            <strong class="text-white block mb-1">• تحديد طريقة ظهور المنتج</strong>
+                            <span class="text-gray-400">إبراز العبوة والاسم التجاري بوضوح واحترافية.</span>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-black/55 border border-kaaf-purple/35">
+                            <strong class="text-white block mb-1">• كتابة الرسائل التسويقية</strong>
+                            <span class="text-gray-400">نقاط القوة الرئيسية لكل منتج بصياغة طبيعية.</span>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-black/55 border border-kaaf-purple/35">
+                            <strong class="text-white block mb-1">• دعوة واضحة للتفاعل والتجربة</strong>
+                            <span class="text-gray-400">توجيه الجمهور لتجربة المنتج ومشاركة رأيهم.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SLIDE 09 & 10 — EXECUTION MECHANISM, MARKETING VALUE & SALES AMPLIFICATION -->
+        <!-- ========================================================================= -->
+        <section id="slide-9" class="space-y-6">
+            <div class="flex items-center justify-between border-b border-kaaf-border/60 pb-3">
+                <div class="flex items-center gap-3">
+                    <span class="px-3 py-1 rounded-full bg-kaaf-cyan/30 text-kaaf-cyanLight font-black text-xs border border-kaaf-cyan/50">09 &amp; 10</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white tracking-wide">آلية التنفيذ (5 مراحل) وتحويل المحتوى إلى فرص بيع</h2>
+                </div>
+                <span class="text-xs text-kaaf-cyanLight font-bold hidden sm:inline">Workflow &amp; Performance</span>
+            </div>
+
+            <!-- 5-Phase Execution -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 text-xs">
+                <div class="web-card-blue p-5 rounded-3xl space-y-2">
+                    <span class="text-kaaf-cyanLight font-mono font-bold">المرحلة 01</span>
+                    <h3 class="text-sm font-black text-white">الاختيار والاعتماد</h3>
+                    <p class="text-gray-300">تقديم قائمة المشاهير والأسعار والبيانات، واعتماد الاختيارات من بساتين تبوك.</p>
+                </div>
+                <div class="web-card-green p-5 rounded-3xl space-y-2">
+                    <span class="text-kaaf-greenLight font-mono font-bold">المرحلة 02</span>
+                    <h3 class="text-sm font-black text-white">التواصل والتنسيق</h3>
+                    <p class="text-gray-300">التواصل مع المعتمدين، إدارة الاتفاقات، تنسيق إرسال العينات، وتحديد المواعيد.</p>
+                </div>
+                <div class="web-card-purple p-5 rounded-3xl space-y-2">
+                    <span class="text-kaaf-purpleLight font-mono font-bold">المرحلة 03</span>
+                    <h3 class="text-sm font-black text-white">الإعداد الإبداعي</h3>
+                    <p class="text-gray-300">تطوير أفكار الوصفات وإعداد السكريبتات والسيناريوهات ومراجعتها واعتمادها.</p>
+                </div>
+                <div class="web-card-gold p-5 rounded-3xl space-y-2">
+                    <span class="text-kaaf-gold font-mono font-bold">المرحلة 04</span>
+                    <h3 class="text-sm font-black text-white">التنفيذ والنشر</h3>
+                    <p class="text-gray-300">متابعة التصوير والتنفيذ، تنسيق النشر، والتأكد من ظهور المنتجات بالشكل المتفق عليه.</p>
+                </div>
+                <div class="web-card-rose p-5 rounded-3xl space-y-2">
+                    <span class="text-kaaf-roseLight font-mono font-bold">المرحلة 05</span>
+                    <h3 class="text-sm font-black text-white">المتابعة وقياس الأداء</h3>
+                    <p class="text-gray-300">رصد المشاهدات والتفاعل والزيارات (عند توفر التتبع) وتقديم ملخص أداء الحملة.</p>
+                </div>
+            </div>
+
+            <!-- Marketing Value + Converting Content into Sales -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-6 web-card-green p-6 sm:p-8 rounded-3xl space-y-4">
+                    <h3 class="text-lg font-black text-white">القيمة التسويقية لبساتين تبوك (7 فوائد محققة)</h3>
+                    <ul class="space-y-2 text-xs text-gray-200">
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-kaaf-greenLight mt-0.5"></i><span><strong>1. دعم إطلاق المنتجات الجديدة</strong> وتعريف السوق بها بصورة سريعة وجذابة.</span></li>
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-kaaf-greenLight mt-0.5"></i><span><strong>2. تعزيز الثقة</strong> من خلال تجربة الاستخدام الفعلية في مطابخ صناع المحتوى.</span></li>
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-kaaf-greenLight mt-0.5"></i><span><strong>3. تحفيز رغبة المستهلك</strong> في تجربة المنتجات وتطبيق الوصفات.</span></li>
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-kaaf-greenLight mt-0.5"></i><span><strong>4. الوصول إلى جماهير جديدة</strong> عبر قواعد متابعي 20 صانع محتوى متنوعين.</span></li>
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-kaaf-greenLight mt-0.5"></i><span><strong>5. إبراز تنوع المنتجات</strong> وتعدد طرق تحضيرها واستخدامها.</span></li>
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-kaaf-greenLight mt-0.5"></i><span><strong>6. إنتاج مكتبة محتوى</strong> يمكن إعادة الاستفادة منها وفق حقوق الاستخدام المتفق عليها.</span></li>
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-kaaf-greenLight mt-0.5"></i><span><strong>7. دعم الحملات الإعلانية</strong> بمحتوى إبداعي واقعي عالي المصداقية.</span></li>
+                    </ul>
+                </div>
+
+                <div class="lg:col-span-6 web-card-amber p-6 sm:p-8 rounded-3xl space-y-4">
+                    <span class="text-xs font-bold text-kaaf-gold uppercase">تحويل المحتوى إلى فرص بيع</span>
+                    <h3 class="text-lg sm:text-xl font-black text-white">«المحتوى لا ينتهي عند المشاهدة.. بل يمكن أن يبدأ منه قرار الشراء.»</h3>
+                    <p class="text-xs text-gray-300 leading-relaxed">
+                        بعد الحصول على حقوق الاستخدام اللازمة، يمكن إعادة توظيف أفضل فيديوهات الوصفات في الحملات الإعلانية المدفوعة لتعظيم العائد:
+                    </p>
+                    <ul class="space-y-2 text-xs text-gray-200">
+                        <li>• إعادة استهداف المتفاعلين مع محتوى المشاهير بإعلانات تذكيرية.</li>
+                        <li>• توجيه الجمهور المهتم إلى صفحات المنتجات أو منافذ البيع المعتمدة.</li>
+                        <li>• استخدام أكواد خصم خاصة بالمشاهير وروابط تتبع لقياس الزيارات والطلبات.</li>
+                        <li>• مقارنة أداء أنواع الوصفات المختلفة لتحديد الأكثر تأثيراً في قرار الشراء.</li>
+                    </ul>
+                    <p class="text-[11px] text-kaaf-goldLight bg-black/60 p-3 rounded-xl border border-kaaf-gold/30">
+                        * ملاحظة: الميزانية الإعلانية المدفوعة وحقوق إعادة الاستخدام الإعلاني تُحتسب بشكل منفصل إذا لم تكن مشمولة في الاتفاق الأساسي مع المشهور.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SLIDE 11 — FINANCIAL INVESTMENT                                           -->
+        <!-- ========================================================================= -->
+        <section id="slide-11" class="space-y-8">
+            <div class="flex items-center justify-between border-b border-kaaf-border/60 pb-3">
+                <div class="flex items-center gap-3">
+                    <span class="px-3 py-1 rounded-full bg-kaaf-green/30 text-kaaf-greenLight font-black text-xs border border-kaaf-green/50">11</span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white tracking-wide">الاستثمار في إدارة وتنفيذ الحملة</h2>
+                </div>
+                <span class="text-xs text-kaaf-greenLight font-bold hidden sm:inline">Campaign Management Investment</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                <!-- Part 1: KAAF Management Investment (9,000 SAR) -->
+                <div class="lg:col-span-7 relative overflow-hidden rounded-3xl p-8 sm:p-10 bg-gradient-to-br from-kaaf-greenDeep/95 via-kaaf-darkSlate to-kaaf-dark border-2 border-kaaf-greenLight/60 shadow-glow-green space-y-6">
+                    <div class="kaaf-colorful-ribbon absolute top-0 left-0 right-0"></div>
+
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-5">
+                        <div>
+                            <span class="text-xs font-bold text-kaaf-greenLight block mb-1">أولاً: أتعاب إدارة وتنفيذ الحملة – KAAF Group</span>
+                            <h3 class="text-xl sm:text-2xl font-black text-white">إدارة متكاملة لحملة تضم 20 صانع محتوى</h3>
+                        </div>
+                        <div class="px-5 py-3 rounded-2xl bg-black/75 border border-kaaf-greenLight/50 text-center shrink-0">
+                            <span class="text-3xl sm:text-4xl font-black text-kaaf-greenLight font-ibm">9,000</span>
+                            <span class="block text-xs font-bold text-white">ريال سعودي</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2.5 text-xs text-gray-200">
+                        <p class="font-bold text-white">تشمل هذه القيمة نطاق الخدمات التنفيذية والإبداعية التالي بالكامل:</p>
+                        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <li class="p-3 rounded-xl bg-black/50 border border-white/10 flex items-start gap-2"><i class="fa-solid fa-check text-kaaf-greenLight mt-0.5"></i><span>ترشيح وتنظيم قائمة تضم 20 مشهوراً وصانع محتوى.</span></li>
+                            <li class="p-3 rounded-xl bg-black/50 border border-white/10 flex items-start gap-2"><i class="fa-solid fa-check text-kaaf-greenLight mt-0.5"></i><span>التواصل والتنسيق مع المشاهير وإدارة تفاصيل التعاون.</span></li>
+                            <li class="p-3 rounded-xl bg-black/50 border border-white/10 flex items-start gap-2"><i class="fa-solid fa-check text-kaaf-greenLight mt-0.5"></i><span>تطوير الأفكار الإبداعية المناسبة لمنتجات بساتين تبوك.</span></li>
+                            <li class="p-3 rounded-xl bg-black/50 border border-white/10 flex items-start gap-2"><i class="fa-solid fa-check text-kaaf-greenLight mt-0.5"></i><span>إعداد السكريبتات والسيناريوهات الإعلانية المخصصة.</span></li>
+                            <li class="p-3 rounded-xl bg-black/50 border border-white/10 flex items-start gap-2"><i class="fa-solid fa-check text-kaaf-greenLight mt-0.5"></i><span>التنسيق بشأن إرسال المنتجات والعينات ومواعيد التنفيذ.</span></li>
+                            <li class="p-3 rounded-xl bg-black/50 border border-white/10 flex items-start gap-2"><i class="fa-solid fa-check text-kaaf-greenLight mt-0.5"></i><span>متابعة مراحل التصوير والنشر وتقديم ملخص أداء الحملة.</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Part 2: Creators Fees (Separate) -->
+                <div class="lg:col-span-5 web-card-gold p-8 sm:p-10 rounded-3xl flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <span class="px-3 py-1 rounded-full bg-kaaf-gold/30 text-kaaf-gold text-xs font-black border border-kaaf-gold/50 inline-block">
+                            ثانياً: المقابل المالي للمشاهير (منفصل)
+                        </span>
+                        <h3 class="text-xl sm:text-2xl font-black text-white">يُحتسب وفق اختيارات بساتين تبوك المعتمدة</h3>
+                        <p class="text-xs sm:text-sm text-gray-300 leading-relaxed">
+                            يُحتسب المقابل المالي للمشاهير بشكل منفصل تماماً وفق أسعار التعاون المسجلة لكل مشهور يتم اعتماده من قِبل إدارة <strong class="text-white">بساتين تبوك</strong>، لتمكينكم من اختيار التشكيلة الأنسب لميزانيتكم وتفضيلاتكم.
+                        </p>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-black/70 border border-kaaf-gold/40 space-y-2 text-xs text-gray-200">
+                        <strong class="text-kaaf-gold block"><i class="fa-solid fa-shield-halved"></i> توضيح مالي معتمد:</strong>
+                        <ul class="space-y-1 text-gray-300">
+                            <li>• أتعاب KAAF لإدارة وتنفيذ الحملة: <strong class="text-white">9,000 ريال سعودي</strong>.</li>
+                            <li>• لا تشمل أتعاب KAAF المقابل المالي للمشاهير.</li>
+                            <li>• لا تُعتمد ميزانية إجمالية نهائية للمشاهير إلا بعد اعتماد الأسماء المختارة.</li>
+                            <li>• لا توجد أي تكاليف غير مذكورة أو متفق عليها مسبقاً.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- SLIDE 12 — WHY KAAF & CLOSING                                             -->
+        <!-- ========================================================================= -->
+        <section id="slide-12" class="relative rounded-[32px] overflow-hidden p-8 sm:p-14 web-card-green text-center space-y-8 shadow-web-card">
+            <div class="kaaf-colorful-ribbon absolute top-0 left-0 right-0"></div>
+
+            <div class="max-w-4xl mx-auto space-y-5">
+                <span class="px-3.5 py-1 rounded-full bg-kaaf-green/30 text-kaaf-greenLight text-xs font-black border border-kaaf-green/50">لماذا KAAF Group؟</span>
+                <h2 class="text-2xl sm:text-4xl font-black text-white leading-relaxed">
+                    شريكك المسؤول عن إدارة التجربة التسويقية من الفكرة وحتى قياس الأثر
+                </h2>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-right pt-2">
+                    <div class="p-4 rounded-2xl bg-black/55 border border-white/10">
+                        <strong class="text-kaaf-greenLight block mb-1">إدارة وتنسيق متكامل</strong>
+                        تولي كافة تفاصيل التواصل والجدولة والعينات مع 20 صانع محتوى.
+                    </div>
+                    <div class="p-4 rounded-2xl bg-black/55 border border-white/10">
+                        <strong class="text-kaaf-cyanLight block mb-1">فريق كرييتف متخصص</strong>
+                        بناء أفكار الوصفات والسكريبتات بما يبرز هوية منتجات بساتين تبوك.
+                    </div>
+                    <div class="p-4 rounded-2xl bg-black/55 border border-white/10">
+                        <strong class="text-kaaf-gold block mb-1">رؤية ما بعد النشر</strong>
+                        توظيف المحتوى في الحملات الإعلانية وربط النشاط الإبداعي بأهداف قابلة للقياس.
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 border-t border-white/10 max-w-3xl mx-auto space-y-5">
+                <i class="fa-solid fa-quote-right text-3xl text-kaaf-greenLight"></i>
+                <p class="text-lg sm:text-2xl font-black text-white leading-relaxed">
+                    «في KAAF، لا نبحث فقط عن ظهور المنتج أمام الجمهور، بل نعمل على تقديمه بطريقة تجعل الجمهور يكتشفه، يتفاعل معه، ويتحمس لتجربته.»
+                </p>
+                <div class="text-sm font-black text-kaaf-gold font-ibm tracking-wide">
+                    KAAF Group × بساتين تبوك
+                </div>
+
+                <div class="pt-2 flex flex-wrap justify-center gap-4">
+                    <a href="https://wa.me/966579534107?text=السلام%20عليكم،%20نود%20اعتماد%20مقترح%20حملة%20مشاهير%20الطبخ%20لصالح%20بساتين%20تبوك" target="_blank" rel="noopener" class="px-8 py-3.5 rounded-2xl bg-gradient-to-r from-kaaf-green via-kaaf-greenLight to-kaaf-cyan text-white font-black text-xs hover:shadow-lg hover:shadow-kaaf-green/30 transition-all flex items-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>اعتماد المقترح واختيار قائمة المشاهير عبر الواتساب</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-kaaf-border/60 bg-kaaf-dark/95 py-10 text-xs text-gray-400 mt-20 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-xl overflow-hidden bg-black border border-kaaf-greenLight/50 flex items-center justify-center p-0.5">
+                    <img src="https://i.ibb.co/qKTyhpv/Whats-App-Image-2026-08-26-at-11-29-58.jpg" alt="KAAF Group Logo" class="w-full h-full object-cover rounded-lg">
+                </div>
+                <div>
+                    <span class="block font-bold text-white">KAAF GROUP</span>
+                    <span class="block text-[10px] text-gray-400">Food Marketing &amp; Culinary Influencer Campaigns</span>
+                </div>
+            </div>
+
+            <div class="text-center md:text-right">
+                <span class="block font-bold text-gray-200">مقترح حملة مشاهير الطبخ وصناع المحتوى</span>
+                <span class="block text-gray-400">KAAF Group × بساتين تبوك</span>
+            </div>
+
+            <div class="text-gray-400 font-mono text-[10px]">
+                &copy; KAAF Group. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE CANVAS SCRIPT -->
+    <script>
+        (function() {
+            const canvas = document.getElementById('interactive-bg-canvas');
+            const ctx = canvas.getContext('2d');
+            let width, height, particles = [];
+            const particleCount = 45;
+            const colors = ['#0A4C86', '#06B6D4', '#00875A', '#7C3AED', '#D4AF37'];
+            let mouse = { x: null, y: null, radius: 140 };
+
+            function resize() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            }
+            window.addEventListener('resize', resize);
+            window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+            window.addEventListener('mouseout', () => { mouse.x = null; mouse.y = null; });
+            window.addEventListener('touchmove', e => { if (e.touches.length > 0) { mouse.x = e.touches[0].clientX; mouse.y = e.touches[0].clientY; } }, { passive: true });
+            window.addEventListener('touchend', () => { mouse.x = null; mouse.y = null; });
+
+            class Particle {
+                constructor() {
+                    this.x = Math.random() * width;
+                    this.y = Math.random() * height;
+                    this.vx = (Math.random() - 0.5) * 0.8;
+                    this.vy = (Math.random() - 0.5) * 0.8;
+                    this.radius = Math.random() * 2.5 + 1.5;
+                    this.color = colors[Math.floor(Math.random() * colors.length)];
+                    this.baseAlpha = Math.random() * 0.4 + 0.3;
+                }
+                update() {
+                    this.x += this.vx;
+                    this.y += this.vy;
+                    if (this.x < 0 || this.x > width) this.vx *= -1;
+                    if (this.y < 0 || this.y > height) this.vy *= -1;
+                    if (mouse.x !== null && mouse.y !== null) {
+                        let dx = mouse.x - this.x, dy = mouse.y - this.y;
+                        let distance = Math.sqrt(dx * dx + dy * dy);
+                        if (distance < mouse.radius && distance > 0) {
+                            let force = (mouse.radius - distance) / mouse.radius;
+                            this.x -= (dx / distance) * force * 3;
+                            this.y -= (dy / distance) * force * 3;
+                        }
+                    }
+                }
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = this.color;
+                    ctx.globalAlpha = this.baseAlpha;
+                    ctx.fill();
+                }
+            }
+
+            function init() {
+                resize();
+                particles = [];
+                for (let i = 0; i < particleCount; i++) particles.push(new Particle());
+            }
+
+            function connect() {
+                const maxDistance = 140;
+                for (let a = 0; a < particles.length; a++) {
+                    for (let b = a + 1; b < particles.length; b++) {
+                        let dx = particles[a].x - particles[b].x, dy = particles[a].y - particles[b].y;
+                        let distance = Math.sqrt(dx * dx + dy * dy);
+                        if (distance < maxDistance) {
+                            ctx.beginPath();
+                            ctx.moveTo(particles[a].x, particles[a].y);
+                            ctx.lineTo(particles[b].x, particles[b].y);
+                            ctx.strokeStyle = '#00B377';
+                            ctx.globalAlpha = (1 - (distance / maxDistance)) * 0.25;
+                            ctx.lineWidth = 1;
+                            ctx.stroke();
+                        }
+                    }
+                }
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+                ctx.globalAlpha = 1;
+                for (let i = 0; i < particles.length; i++) { particles[i].update(); particles[i].draw(); }
+                connect();
+                requestAnimationFrame(animate);
+            }
+
+            window.onload = function() { init(); animate(); };
+        })();
+    </script>
+</body>
+</html>
